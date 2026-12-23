@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`walmart-search --fulfillment-type`:** documents the new `delivery` value, and that `in_store` needs `--store-id` and `delivery` needs `--delivery-zip`.
 - **Cursor plugin moved to `plugins/scrapingbee-cursor/`** (manifest, `mcp.json`, skills), with a root `.cursor-plugin/marketplace.json`. The Claude plugin manifest gains the directory listing fields (icon, documentation, support, privacy, terms).
 - **GitHub Actions pinned to commit SHAs** in `ci.yml` and `publish.yml` (same versions as before: checkout v4.4.0, setup-python v5.6.0, pypi-publish v1.14.3).
 

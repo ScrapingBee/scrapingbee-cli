@@ -19,7 +19,7 @@ scrapingbee walmart-search --output-file search.json "headphones" --min-price 20
 | `--device` | string | `desktop`, `mobile`, or `tablet`. |
 | `--domain` | string | Walmart domain. |
 | `--fulfillment-speed` | string | `today`, `tomorrow`, `2-days`, `anytime`. |
-| `--fulfillment-type` | string | e.g. `in_store`. |
+| `--fulfillment-type` | string | `in_store` (requires `--store-id`) or `delivery` (requires `--delivery-zip`). |
 | `--delivery-zip` / `--store-id` | string | Delivery or store. |
 | `--add-html` / `--light-request` / `--screenshot` | true/false | Optional. |
 | `--tag` | string | Optional label included in API response headers. |
