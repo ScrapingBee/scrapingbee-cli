@@ -65,7 +65,7 @@ WALMART_SORT_BY = ["best-match", "price-low", "price-high", "best-seller"]
     "--fulfillment-type",
     type=str,
     default=None,
-    help="Fulfillment type (e.g. in_store for pickup).",
+    help="Fulfillment type: in_store (needs --store-id) or delivery (needs --delivery-zip).",
 )
 @optgroup.option("--delivery-zip", type=str, default=None, help="Delivery ZIP code.")
 @optgroup.option("--store-id", type=str, default=None, help="Walmart store ID.")

@@ -147,7 +147,6 @@ def build_api_matrix_tests(
         ("--device", "desktop"),
         ("--domain", "com"),
         ("--fulfillment-speed", "today"),
-        ("--fulfillment-type", "in_store"),
         ("--delivery-zip", "10001"),
         ("--store-id", "1"),
         ("--add-html", "false"),
@@ -157,6 +156,21 @@ def build_api_matrix_tests(
         name = f"walmart-search {opt}" if opt else "walmart-search"
         cmd = base + ["walmart-search", "headphones"] + ([opt, val] if opt else [])
         tests.append((name, cmd, api_timeout))
+
+    # Each fulfillment type is only accepted together with its location
+    for fulfillment_type, opt, val in [
+        ("in_store", "--store-id", "3520"),
+        ("delivery", "--delivery-zip", "10001"),
+    ]:
+        cmd = base + [
+            "walmart-search",
+            "headphones",
+            "--fulfillment-type",
+            fulfillment_type,
+            opt,
+            val,
+        ]
+        tests.append((f"walmart-search --fulfillment-type {fulfillment_type}", cmd, api_timeout))
 
     for opt, val in [
         ("", ""),
